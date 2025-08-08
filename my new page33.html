@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Stylized Blog Tails</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      background-color: #028b86;
+    }
+
+    .card-container {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .card {
+      border-radius: 10px;
+      width: 300px;
+      padding: 15px;
+      box-shadow: 0 4px 8px rgba(86, 174, 48, 0.1);
+      color: #0c0568;
+    }
+
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    .title {
+      font-size: 1.4em;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .meta {
+      font-size: 0.9em;
+      margin-bottom: 12px;
+    }
+
+    .description {
+      font-size: 1em;
+    }
+
+    /* Color variations */
+    .card.color1 {
+      background-color: #1fb943;
+    }
+
+    .card.color2 {
+      background-color: #94a0a1;
+    }
+
+    .card.color3 {
+      background-color: #16ba0a;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Featured Blog Posts</h1>
+  <div class="card-container" id="cardContainer"></div>
+
+  <script>
+    const posts = [
+      {
+        title: "JavaScript Closures Made Easy",
+        date: "2025-08-01",
+        author: "Jane Doe",
+        description: "Discover how closures work in JavaScript with practical examples and common use cases Discover how closures work in JavaScript with practical examples and common use cases This powerful feature enables JavaScript developers to do things that aren't as easy in other programming languages. One of the most common uses of closures is to create private variables. Unlike global variables that are accessible from anywhere, variables inside a closure are safe—they can’t be touched directly from the outside world. This gives developers more control over how data is accessed and modified..",
+       },
+      {
+        title: "Mastering CSS Grid and Flexbox",
+        date: "2025-07-28",
+        author: "John Smith",
+        description: "Which one should you use and when? A visual and practical guide to CSS layout systems Which one should A visual and practical guide to CSS layout systems CSS Grid and Flexbox are two powerful layout systems in CSS that help you design responsive and modern web pages. Flexbox is best for one-directional layouts, either in a row or a column. You use it when you want to align items in a straight line, like placing menu items in a navbar or stacking elements vertically. To use Flexbox, you set display: flex on a container and then use properties like justify-content to control spacing and align-items to control alignment.",
+        image: "https://via.placeholder.com/300x160?text=CSS+Layouts"
+      },
+      {
+        title: "React Hooks Revolution",
+        date: "2025-07-20",
+        author: "Sarah Lee",
+        description: "React Hooks changed how we write components. Learn why and how to start using them today React Hooks changed how we write components. Learn why and how to start using them today The React Hooks revolution changed the way developers write React components. Before hooks, you had to use class components to manage state and lifecycle methods, which often led to complex and hard-to-read code. With the introduction of hooks in React .developers can now use functional components to handle state, side effects, and more. This makes code simpler, cleaner, and easier to reuse. Hooks made React development faster and more efficient by reducing boilerplate and improving logic organization..",
+        image: "https://via.placeholder.com/300x160?text=React+Hooks"
+      }
+    ];
+
+    const container = document.getElementById('cardContainer');
+
+    posts.forEach((post, index) => {
+      const card = document.createElement('div');
+      card.className = `card color${index + 1}`;
+
+      card.innerHTML = `
+        <img src="${post.image}" alt="Post Image">
+        <div class="title">${post.title}</div>
+        <div class="meta">📅 ${post.date} | 👤 ${post.author}</div>
+        <div class="description">${post.description}</div>
+      `;
+
+      container.appendChild(card);
+    });
+  </script>
+
+</body>
+</html>
